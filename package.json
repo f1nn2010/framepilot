@@ -1,0 +1,15 @@
+{
+  "name": "framepilot",
+  "productName": "FramePilot",
+  "version": "1.3.0",
+  "description": "An independent desktop video editor for local CLI sessions",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node mcp-test.js"
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

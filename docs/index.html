@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Edit video on Windows with Codex, Claude Code or Antigravity. Review every proposed cut on your timeline."><title>FramePilot — Video editing with your CLI</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="site.css"></head>
+<body><header><nav><a class="brand" href="./"><img src="icon.png" alt="">FramePilot</a><a href="#setup">Setup</a><a href="https://github.com/f1nn2010/framepilot">GitHub ↗</a></nav></header>
+<main><section class="hero"><span class="version"><i></i> OPEN SOURCE &nbsp; / &nbsp; WINDOWS x64</span>
+<h1>Describe the edit.<br><em>Direct the cut.</em></h1>
+<p>Turn footage into a first cut with Codex, Claude Code or Antigravity. Review every shot on a timeline you control.</p>
+<div class="links"><a class="cta" href="https://github.com/f1nn2010/framepilot/releases/download/v1.3.0/FramePilot-Windows-x64.zip"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 3l8-1v7H1zm9-1 9-1v8h-9zM1 10h8v8l-8-1zm9 0h9v9l-9-1z"/></svg>Download for Windows</a><a class="secondary" href="#preview" id="watch">▶ &nbsp; Watch the cut</a></div>
+<small>Portable ZIP &nbsp; · &nbsp; Requires FFmpeg &nbsp; · &nbsp; MIT license</small></section>
+<section id="preview"><div class="bar"><button id="editor" aria-pressed="true">Workspace</button><button id="clip" aria-pressed="false">Rendered cut</button><span>00:08 &nbsp; / &nbsp; 4 SHOTS</span></div>
+<img id="screen" src="editor.png" alt="The editor comparing a proposed four-shot timeline against the original footage">
+<video hidden controls playsinline preload="none" src="cut.mp4" aria-label="Eight-second landscape montage edited with Antigravity, instrumental music"></video></section>
+<section class="story"><div><b>01 &nbsp; / &nbsp; ASSEMBLE</b><h2>Start with a sentence.</h2><p>“Keep the first two seconds of each scene. Add the title Afterlight to the opening shot.” That’s the brief behind the video above.</p></div><div><b>02 &nbsp; / &nbsp; REVIEW</b><h2>Keep another take.</h2><p>Jump to a proposed shot, adjust a trim or save a different version. The original stays in its own thread.</p></div><div><b>03 &nbsp; / &nbsp; EXPORT</b><h2>Render locally.</h2><p>Mix music, add captions and export an MP4 with FFmpeg. Optional MCP tools check source ranges and search dialogue.</p></div></section>
+<section id="setup"><h2>Before your first edit</h2><ol><li>Install <a href="https://ffmpeg.org/download.html">FFmpeg</a> with ffprobe. For MCP, install <a href="https://nodejs.org/">Node.js</a>.</li><li>Extract the unsigned ZIP and open <strong>FramePilot.exe</strong>.</li><li>For AI edits, sign in through your chosen CLI. Import footage and select a model in Agent.</li></ol><p>Sending an edit shares your prompt, project details, transcript excerpts and optional sampled frames with the selected provider. Account usage limits apply.</p><a href="https://github.com/f1nn2010/framepilot#readme">Read the setup guide ↗</a></section></main>
+<footer>FramePilot &nbsp; / &nbsp; v1.3.0 <a href="https://github.com/f1nn2010/framepilot/issues">Report an issue ↗</a></footer>
+<script>
+const video=document.querySelector('video'),screenImage=document.querySelector('#screen'),clip=document.querySelector('#clip'),editor=document.querySelector('#editor');
+function show(play){screenImage.hidden=play;video.hidden=!play;clip.setAttribute('aria-pressed',play);editor.setAttribute('aria-pressed',!play);if(play)video.play().catch(()=>{});else video.pause()}
+clip.onclick=document.querySelector('#watch').onclick=()=>show(true);editor.onclick=()=>show(false);
+</script></body></html>
